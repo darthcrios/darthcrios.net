@@ -1,36 +1,65 @@
-/* ===================================
-   ROOT VARIABLES (DartCríos Theme)
-=================================== */
+/* CRÍOS NETWORK | MAIN STYLESHEET
+   Base styles first, component styles next, responsive overrides last.
+   Existing theme and components retained; conflicting rules consolidated.
+*/
+
+/* ============================================================
+   01 | ROOT VARIABLES — CRÍOS THEME
+   Central palette, player colours and maximum layout width.
+   ============================================================ */
+
+/* Custom properties can be reused with var(--name). */
 :root {
-  --bg: #0B0B0C;          /* deep black */
-  --text: #e60000;        /* neon red */
-  --accent: #a259ff;      /* neon purple accent */
-
-  --track-bg: #101013;
-  --track-hover: #1A1A1A;
-
-  --wave-bg: #333;
-  --wave-accent: #a259ff;
-  --maxw: 1100px; /* added (was referenced, not defined) */
+  --bg: #0B0B0C; /* Deep black page background */
+  --text: #e60000; /* Red primary text */
+  --accent: #a259ff; /* Purple accent and links */
+  --track-bg: #101013; /* Track card background */
+  --track-hover: #1A1A1A; /* Track card hover background */
+  --wave-bg: #333; /* Waveform background */
+  --wave-accent: #a259ff; /* Waveform accent */
+  --maxw: 1100px; /* Maximum main wrapper width, including padding */
 }
-/* ===================================
-   GLOBAL RESET & BODY
-=================================== */
-* { box-sizing: border-box; }
+
+/* ============================================================
+   02 | GLOBAL RESET & BASE STYLES
+   Include padding in element widths; reset browser page spacing and set inherited typography.
+   ============================================================ */
+
+* {
+  box-sizing: border-box;
+}
 
 html, body {
   margin: 0;
   padding: 0;
   height: 100%;
-  font-family: 'Share Tech Mono', monospace;
+  font-family: "Share Tech Mono", monospace;
   background: var(--bg);
   color: var(--text);
 }
 
-/* ===================================
-   HEADER / HERO (Oscilloscope Scope)
-=================================== */
-.hero.scope-header{
+img, iframe {
+  max-width: 100%;
+}
+
+a {
+  color: var(--accent);
+}
+
+/* Default audio styling; track-specific controls override these values. */
+audio {
+  width: 100%;
+  border-radius: 6px;
+  outline: none;
+  margin-top: 1rem;
+}
+
+/* ============================================================
+   03 | OSCILLOSCOPE HEADER & BRANDING
+   Layer the canvas behind the interface. Brand and navigation sit above the animation.
+   ============================================================ */
+
+.hero.scope-header {
   position: relative;
   height: 240px;
   overflow: hidden;
@@ -38,7 +67,7 @@ html, body {
   border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 
-#scopeCanvas{
+#scopeCanvas {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -46,7 +75,8 @@ html, body {
   display: block;
 }
 
-.scope-ui{
+/* Ignore pointer input on the overlay; navigation restores it. */
+.scope-ui {
   position: relative;
   z-index: 2;
   height: 100%;
@@ -55,17 +85,17 @@ html, body {
   align-items: flex-start;
   justify-content: space-between;
   gap: 18px;
-  pointer-events: none; /* re-enable nav links below */
+  pointer-events: none;
 }
 
-.brand{
+.brand {
   display: flex;
   align-items: center;
   gap: 10px;
   user-select: none;
 }
 
-.brand .dot{
+.brand .dot {
   width: 10px;
   height: 10px;
   border-radius: 999px;
@@ -73,32 +103,50 @@ html, body {
   box-shadow: 0 0 14px rgba(230,255,245,0.16);
 }
 
-.brand .name{
-  font-family: 'Share Tech Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+.brand .name {
+  font-family: "Share Tech Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   letter-spacing: 0.14em;
   color: rgba(230,255,245,0.95);
   font-size: 1.05rem;
   text-transform: uppercase;
 }
 
-.brand .tag{
-  font-family: 'Share Tech Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+.brand .tag {
+  font-family: "Share Tech Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   color: rgba(210,240,230,0.6);
   font-size: 0.85rem;
   letter-spacing: 0.08em;
 }
 
-.scope-nav{
+/* Limit logo width on narrow screens while preserving aspect ratio. */
+.brand img {
+  max-width: min(220px, 65vw);
+  height: auto;
+}
+
+.nav-logo {
+  height: 25px;
+  width: auto;
+  display: block;
+}
+
+/* ============================================================
+   04 | HEADER NAVIGATION
+   Flexible navigation links, interactive hover states and pointer handling.
+   ============================================================ */
+
+/* Restore pointer input so navigation remains clickable. */
+.scope-nav {
   display: flex;
   gap: 14px;
   flex-wrap: wrap;
   justify-content: flex-end;
   padding-top: 2px;
-  pointer-events: auto; /* clickable */
+  pointer-events: auto;
 }
 
-.scope-nav a{
-  font-family: 'Share Tech Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+.scope-nav a {
+  font-family: "Share Tech Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 1.25rem;
   letter-spacing: 0.06em;
   color: var(--text);
@@ -111,48 +159,19 @@ html, body {
   transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease, color .12s ease;
 }
 
-.scope-nav a:hover{
+.scope-nav a:hover {
   color: #fff;
   border-color: rgba(255,255,255,0.18);
   box-shadow: 0 0 18px rgba(162,89,255,0.12);
   transform: translateY(-1px);
 }
 
-.nav-logo {
-  height: 25px;
-  width: auto;
-  display: block;
-}
+/* ============================================================
+   05 | MAIN CONTENT & TYPOGRAPHY
+   Centre the main wrapper and define default heading sizes.
+   ============================================================ */
 
-
-/* MOBILE RESPONSIVENESS FOR SCOPE HEADER */
-@media (max-width: 768px) {
-  .hero.scope-header{
-    height: 290px;
-  }
-  .scope-ui{
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .scope-nav{
-    justify-content: flex-start;
-  }
-  .scope-nav a{
-    font-size: 1.1rem;
-  }
-  .side-art {
-        float: none;
-        display: block;
-        width: 100%;
-        max-height: none;
-        margin: 1rem 0;
-    }
-}
-
-
-/* ===================================
-   MAIN WRAPPER
-=================================== */
+/* With border-box, 1100px includes the 24px padding on each side. */
 #main {
   display: block;
   opacity: 1;
@@ -161,57 +180,58 @@ html, body {
   margin: 0 auto;
 }
 
+/* 40px equals 30pt in Word at the standard CSS conversion. */
+#main h1 {
+  font-size: 40px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+/* 32px equals 24pt in Word. Component-specific headings override this below. */
 #main h2 {
   margin-bottom: 24px;
   font-size: 32px;
   text-align: left;
 }
 
-#main h1{
-  font-size: 40px;
-  text-align: center;
-   margin-bottom: 24px; 
-}
+/* ============================================================
+   06 | SECTION HEADERS & DECORATIVE ART
+   Clear floated artwork between sections and constrain decorative images.
+   ============================================================ */
 
-/* ===============================
-   SECTION HEADERS
-=============================== */
+section {
+  clear: both;
+}
 
 .section-header {
-    clear: both;
-    margin: 3rem 0 1.5rem;
+  clear: both;
+  margin: 3rem 0 1.5rem;
 }
 
+/* Keep natural proportions; the 100px maximum replaces the earlier fixed height. */
 .section-header img {
-    display: block;
-    height: 100px;
-    width: auto;
-    border-bottom: 1px solid var(--accent);
+  display: block;
+  height: auto;
+  width: auto;
+  border-bottom: 1px solid var(--accent);
+  max-width: 100%;
+  max-height: 100px;
 }
-
-/* ===============================
-   DECORATIVE SIDE IMAGES
-=============================== */
 
 .side-art {
-    float: right;
-    width: 40%;
-    max-height: 600px;
-    height: auto;
-    margin-left: 2rem;
-    margin-bottom: 2rem;
+  float: right;
+  width: 40%;
+  max-height: 600px;
+  height: auto;
+  margin-left: 2rem;
+  margin-bottom: 2rem;
 }
 
+/* ============================================================
+   07 | MUSIC TRACK GRID & PLAYER CONTROLS
+   Responsive track cards, cover art, audio controls and purchase links.
+   ============================================================ */
 
-
-/* Prevent floats from affecting new sections */
-section {
-    clear: both;
-}
-
-/* ===================================
-   TRACK GRID
-=================================== */
 .tracks {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -254,6 +274,7 @@ section {
   background: #111;
 }
 
+/* Visually hide the audio element and prevent pointer interaction. */
 .hidden-audio {
   width: 0;
   height: 0;
@@ -288,10 +309,11 @@ section {
   background: #ff5c00;
 }
 
+/* ============================================================
+   08 | BLOG SECTION
+   Blog cards, grid, dates and readable paragraph spacing.
+   ============================================================ */
 
-/* ===================================
-   BLOG SECTION
-=================================== */
 .blog {
   padding: 3rem 1rem;
   text-align: center;
@@ -320,7 +342,8 @@ section {
   box-shadow: 0 0 10px #a259ff22;
 }
 
-.blog-post h2 {
+/* Scoped selector lets the card heading margin override the main heading margin. */
+.blog-post h2, #main .blog-post h2 {
   margin: 0 0 0.75rem;
   color: var(--text);
 }
@@ -337,48 +360,48 @@ section {
   color: #ccc;
 }
 
-/* Global links (kept your green 39ff14) */
-a {
-  color: #a259ff;
-}
-
-
-/* ===============================
-   Video Section (matches blog layout)
-=============================== */
+/* ============================================================
+   09 | VIDEO SECTION
+   Flexible video grid and responsive 16:9 embeds.
+   ============================================================ */
 
 .videos {
-    padding: 3rem 1rem;
-    text-align: Left;
+  padding: 3rem 1rem;
+  text-align: left;
 }
 
-.videos h2 {
-    font-size: 2rem;
-    border-bottom: 1px solid var(--accent);
-    padding-bottom: 0.5rem;
-    margin-bottom: 2rem;
-    color: #e60000;
+/* Scoped selector preserves the video section heading spacing. */
+.videos h2, #main .videos h2 {
+  font-size: 2rem;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 0.5rem;
+  margin-bottom: 2rem;
+  color: var(--text);
 }
 
+/* The minimum column width cannot exceed the available container width. */
 .video-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-    gap: 2rem;
-    margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
 }
 
+/* Aspect ratio replaces the earlier fixed 300px height. */
 .video-item iframe {
-    width: 100%;
-    height: 300px;
-    border-radius: 10px;
-    border: 1px solid var(--accent);
-    box-shadow: 0 0 10px #a259ff22;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 10px #a259ff22;
+  aspect-ratio: 16 / 9;
 }
 
+/* ============================================================
+   10 | SOCIAL & BLOG LINKS
+   Grouped links and hover feedback.
+   ============================================================ */
 
-/* ===================================
-   LINKS (Social + Blog Links)
-=================================== */
 .links {
   display: flex;
   gap: 16px;
@@ -393,11 +416,15 @@ a {
   transition: color 0.3s;
 }
 
-.links a:hover { color: #fff; }
+.links a:hover {
+  color: #fff;
+}
 
-/* ===================================
-   Radio
-   =================================== */
+/* ============================================================
+   11 | RADIO PLAYER
+   Radio panel, artwork, current track and listener information.
+   ============================================================ */
+
 .radio {
   text-align: center;
   background-color: #111;
@@ -409,9 +436,11 @@ a {
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
 }
 
-.radio h2 {
+/* Scoped selector overrides the default main heading size and alignment. */
+.radio h2, #main .radio h2 {
   margin-bottom: 1rem;
   font-size: 1.5rem;
+  text-align: center;
 }
 
 .artwork-wrapper {
@@ -444,16 +473,11 @@ a {
   opacity: 0.8;
 }
 
-audio {
-  width: 100%;
-  border-radius: 6px;
-  outline: none;
-  margin-top: 1rem;
-}
+/* ============================================================
+   12 | FOOTER
+   Footer layout and social link states.
+   ============================================================ */
 
-/* ===================================
-   FOOTER
-=================================== */
 footer {
   text-align: center;
   padding: 2rem;
@@ -473,18 +497,71 @@ footer .socials a:hover {
   text-decoration: underline;
 }
 
-/* Responsive and accessibility refinements */
-img, iframe { max-width: 100%; }
-.brand img { max-width: min(220px, 65vw); height: auto; }
-.section-header img { max-width: 100%; height: auto; max-height: 100px; }
-.video-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
-.video-item iframe { aspect-ratio: 16 / 9; height: auto; }
-.scope-nav a:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-@media (max-width: 768px) {
-  .hero.scope-header { height: auto; min-height: 290px; }
-  .scope-ui { min-height: 290px; }
-  #main { padding: 24px 16px; }
-  .tracks { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
-  .blog-grid { grid-template-columns: 1fr; }
+/* ============================================================
+   13 | KEYBOARD ACCESSIBILITY
+   Visible focus indicators for keyboard navigation.
+   ============================================================ */
+
+.scope-nav a:focus-visible, a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; } }
+
+/* ============================================================
+   14 | RESPONSIVE LAYOUT — MOBILE
+   Apply overrides after desktop styles at viewport widths of 768px or less.
+   ============================================================ */
+
+@media (max-width: 768px) {
+  .hero.scope-header {
+    height: auto;
+    min-height: 290px;
+  }
+
+  .scope-ui {
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 290px;
+  }
+
+  .scope-nav {
+    justify-content: flex-start;
+  }
+
+  .scope-nav a {
+    font-size: 1.1rem;
+  }
+
+  .side-art {
+    float: none;
+    display: block;
+    width: 100%;
+    max-height: none;
+    margin: 1rem 0;
+  }
+
+  #main {
+    padding: 24px 16px;
+  }
+
+  .tracks {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  }
+
+  .blog-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+/* ============================================================
+   15 | REDUCED MOTION
+   Respect the operating system preference for reduced CSS motion.
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
