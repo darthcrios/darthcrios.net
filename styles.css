@@ -167,6 +167,11 @@ html, body {
   text-align: Left;
 }
 
+#main h1{
+  font-size: 56px;
+  text-align: Center; 
+}
+
 /* ===============================
    SECTION HEADERS
 =============================== */
